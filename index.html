@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=yes"><title>你第几次读到结局？</title><style>*{margin:0;padding:0;box-sizing:border-box}body{background:#0a0a0a;font-family:system-ui,-apple-system,'Segoe UI','Noto Sans','Helvetica Neue',sans-serif;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;padding:1.5rem}.container{width:100%;max-width:650px;background:transparent;display:flex;flex-direction:column;gap:2rem}.title-area{color:#6a6a6a;font-size:.95rem;letter-spacing:1px;border-bottom:1px solid #2a2a2a;padding-bottom:.8rem;margin-bottom:1rem;font-weight:300}.question-panel{display:flex;flex-direction:column;gap:1.25rem}.meta{color:#5a5a5a;font-size:.9rem;letter-spacing:.5px;border-bottom:1px solid #2a2a2a;padding-bottom:.5rem}.question-text{color:#c0c0c0;font-size:1.2rem;line-height:1.6;font-weight:400;white-space:pre-wrap;word-break:break-word}.options{display:flex;flex-direction:column;gap:.85rem;margin-top:.5rem}.option-btn{background:none;border:1px solid #2c2c2c;background:#0d0d0d;color:#b0b0b0;padding:.8rem 1.2rem;font-size:1rem;text-align:left;cursor:pointer;border-radius:2px;transition:border-color .3s,color .3s,background .3s;letter-spacing:.3px;font-weight:300;width:100%}.option-btn:hover{border-color:#4a4a4a;color:#d0d0d0;background:#121212}.option-btn:active{background:#1a1a1a}.option-btn.disabled-option{pointer-events:none;opacity:.5;border-color:#1e1e1e;color:#5a5a5a}.option-btn.clicked-effect{background:#1a1a1a;border-color:#5a5a5a;color:#c0c0c0;transition:background .4s,border-color .4s,color .4s}.blackout{position:fixed;top:0;left:0;width:100%;height:100%;background:#000;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:1.2rem;line-height:2;padding:2rem;opacity:0;visibility:hidden;transition:opacity .6s ease;text-align:center;white-space:pre-wrap;font-weight:300}.blackout.active{opacity:1;visibility:visible}.blackout .type-line{margin:1rem 0;min-height:2rem}.ghost-cursor{position:fixed;width:10px;height:10px;background:#ccc;border-radius:50%;z-index:200;pointer-events:none;box-shadow:0 0 8px rgba(200,200,200,.4);transition:left 1.8s cubic-bezier(.25,.1,.25,1),top 1.8s cubic-bezier(.25,.1,.25,1),opacity .6s;opacity:0}.final-note{color:#8a8a8a;font-style:italic;margin-top:1rem;font-size:1rem;border-top:1px solid #1e1e1e;padding-top:1rem}button{font-family:inherit}.start-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;padding:2rem 0}.start-btn{background:none;border:1px solid #3a3a3a;color:#b0b0b0;padding:.9rem 2.8rem;font-size:1.1rem;cursor:pointer;border-radius:2px;letter-spacing:2px;font-weight:300;transition:all .3s;background:#0d0d0d}.start-btn:hover{border-color:#6a6a6a;color:#d0d0d0;background:#141414}.name-prompt{color:#8a8a8a;font-size:1rem;letter-spacing:1px;margin-bottom:.5rem}.name-input-box{border:1px solid #2a2a2a;background:#0d0d0d;padding:.9rem 1.5rem;min-width:260px;text-align:center;color:#c0c0c0;font-size:1.3rem;letter-spacing:4px;font-weight:300;border-radius:2px;min-height:3.2rem;display:flex;align-items:center;justify-content:center;transition:border-color .3s}.name-input-box.typing{border-color:#4a4a4a}.cursor-blink{display:inline-block;width:2px;height:1.4rem;background:#8a8a8a;margin-left:2px;animation:blink 1s step-end infinite}@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}.fade-out{opacity:0;transition:opacity .8s ease}</style></head><body><div class="container" id="app"><div class="title-area">你第几次读到结局？</div><div id="dynamic-content"></div></div><div class="blackout" id="blackoutScreen"><div id="typewriterContainer"></div></div><script>
+(function(){
+const questions=[{id:1,speaker:"郑熙媛",text:"你知不知道一直不顾我们的意愿去送死，会让我们很生气。",options:["A.知道","B.不知道","C.知道，但我没办法"]},{id:2,speaker:"李贤诚",text:"金独子先生，你对现在的结局满意吗？",options:["A.满意","B.不满意","C.还行"]},{id:3,speaker:"刘尚雅",text:"我有没有在哪件事上帮到过你？",options:["A.有","B.没有","C.不知道"]},{id:4,speaker:"韩秀英",text:"你这个家伙真的是非常讨人厌。等到你回来的时候，应该不会介意我们会狠狠的教训你吧。",options:["A.不介意","B.介意","C.到时候再说"]},{id:5,speaker:"李智慧",text:"独子大叔，这个世界明明那么美好，为什么不愿意让自己多停留一会儿呢？",options:["A.没办法","B.我也想","C.不知道"]},{id:6,speaker:"李吉勇",text:"叔叔，我已经长高很多了，你想回来看看吗？",options:["A.想","B.不想","C.有机会的话"]},{id:7,speaker:"申流承",text:"独子叔叔，你什么时候回来啊？李吉勇那个家伙好讨厌。",options:["A.很快","B.再等等","C.不知道"]},{id:8,speaker:"乌列尔（恶魔般的火之审判者）",text:"你快回来吧，大家都在找你。",options:["A.好","B.再等等","C.我知道了"]},{id:9,speaker:"齐天大圣（紧箍儿的囚徒）",text:"小子，我很欣赏你。不过我们兄弟几个都很挂念你。但是只要你不后悔就好了——你后悔吗？",options:["A.后悔","B.不后悔","C.不知道"]},{id:10,speaker:"李秀卿",text:"独子啊，你过得好不好？",options:["A.好","B.不好","C.对不起"]},{id:11,speaker:null,text:"字迹混在一起，分不清是谁的。\n你是什么时候决定不回来的？",options:["A.很早以前","B.最后那刻","C.没决定过"]},{id:12,speaker:"韩秀英",text:"如果再来一次，你会和我们一起下车吗？",options:["A.会","B.不会"],special:!0},{id:13,speaker:"刘众赫",text:"我一定会找到你，把你带回来。",options:["A.别找了","B.我等你","C.好"],final:!0}];
+let currentIndex=0,q12Attempts=0,q12GhostTriggered=!1,gameCompleted=!1,gameStarted=!1;
+const appContainer=document.getElementById('dynamic-content'),blackout=document.getElementById('blackoutScreen'),typewriterContainer=document.getElementById('typewriterContainer');
+function clearContent(){appContainer.innerHTML=''}
+function renderStartScreen(){
+clearContent();
+const d=document.createElement('div');d.className='start-screen';
+const b=document.createElement('button');b.className='start-btn';b.textContent='开  始';b.addEventListener('click',onStartClick);
+d.appendChild(b);appContainer.appendChild(d)
+}
+function onStartClick(){
+clearContent();
+const d=document.createElement('div');d.className='start-screen';
+const p=document.createElement('div');p.className='name-prompt';p.textContent='请输入你的姓名';d.appendChild(p);
+const b=document.createElement('div');b.className='name-input-box';b.id='nameInputBox';d.appendChild(b);
+appContainer.appendChild(d);
+typeNameIntoBox(b,'金独子',()=>{setTimeout(()=>{d.classList.add('fade-out');setTimeout(()=>{gameStarted=!0;currentIndex=0;renderQuestion(currentIndex)},800)},1200)})
+}
+function typeNameIntoBox(e,t,c){
+e.classList.add('typing');let i=0;e.innerHTML='<span class="cursor-blink"></span>';
+function n(){if(i<t.length){e.innerHTML=t.substring(0,i+1)+'<span class="cursor-blink"></span>';i++;setTimeout(n,220)}else{e.innerHTML=t;e.classList.remove('typing');if(c)c()}}
+setTimeout(n,500)
+}
+function renderQuestion(e){
+clearContent();if(e>=questions.length){renderEnding();return}
+const t=questions[e],c=document.createElement('div');c.className='question-panel';
+const m=document.createElement('div');m.className='meta';m.textContent=t.speaker?`问题 ${t.id} · ${t.speaker}`:`问题 ${t.id}`;c.appendChild(m);
+const q=document.createElement('div');q.className='question-text';q.textContent=t.text;c.appendChild(q);
+const o=document.createElement('div');o.className='options';
+t.options.forEach((x,i)=>{const b=document.createElement('button');b.className='option-btn';b.textContent=x;b.addEventListener('click',()=>handleOptionClick(e,i,b));o.appendChild(b)});
+c.appendChild(o);appContainer.appendChild(c)
+}
+function handleOptionClick(e,t,c){if(gameCompleted||!gameStarted)return;const q=questions[e];if(q.special){handleQuestion12(t);return}if(q.final){handleQuestion13(t);return}goToNextQuestion()}
+function goToNextQuestion(){currentIndex++;if(currentIndex<questions.length){renderQuestion(currentIndex)}else{renderEnding()}}
+function handleQuestion12(e){if(e===0){q12Attempts++;if(q12Attempts<3){renderQuestion(11)}else{triggerGhostMouseSequence()}}else if(e===1){goToNextQuestionFrom12()}}
+function triggerGhostMouseSequence(){if(q12GhostTriggered)return;q12GhostTriggered=!0;gameCompleted=!0;disableAllOptions();setTimeout(()=>{showGhostCursorAnimation(()=>{enterBlackoutTyping()})},800)}
+function disableAllOptions(){document.querySelectorAll('.option-btn').forEach(e=>{e.disabled=!0;e.style.pointerEvents='none';e.style.opacity='0.5'})}
+function showGhostCursorAnimation(e){
+const t=document.querySelectorAll('.option-btn');if(t.length<2){e();return}
+const c=t[1];const r=c.getBoundingClientRect();
+const startX=r.left+r.width/2-5;const startY=r.bottom+60;
+const endX=r.left+r.width/2-5;const endY=r.top+r.height/2-5;
+const i=document.createElement('div');i.className='ghost-cursor';i.style.left=startX+'px';i.style.top=startY+'px';document.body.appendChild(i);
+setTimeout(()=>{i.style.opacity='1';i.style.left=endX+'px';i.style.top=endY+'px'},100);
+setTimeout(()=>{i.style.backgroundColor='#fff';i.style.boxShadow='0 0 14px rgba(255,255,255,.7)';c.classList.add('clicked-effect')},1800);
+setTimeout(()=>{i.style.backgroundColor='#ccc';i.style.boxShadow='0 0 8px rgba(200,200,200,.4)'},2200);
+setTimeout(()=>{i.style.opacity='0';setTimeout(()=>{if(i.parentNode)i.parentNode.removeChild(i);e()},400)},2600)
+}
+function enterBlackoutTyping(){
+clearContent();blackout.classList.add('active');typewriterContainer.innerHTML='';
+const a=["“你刚刚是不是在想，如果选得对，就能让他回来。”","“可是独子也有独子的人生。无论重来多少次，他都会做出同样的选择。”","“因为你又不是第一天认识他。”"];
+let b=0,c=0,d=null;
+function e(){if(b>=a.length){setTimeout(()=>{exitBlackoutAndContinue()},2200);return}if(c===0){d=document.createElement('div');d.className='type-line';typewriterContainer.appendChild(d)}const t=a[b];if(c<t.length){d.textContent+=t.charAt(c);c++;setTimeout(e,80)}else{b++;c=0;setTimeout(e,500)}}
+e()
+}
+function exitBlackoutAndContinue(){
+blackout.classList.remove('active');typewriterContainer.innerHTML='';clearContent();
+const a=document.createElement('div');a.className='question-panel';
+const b=document.createElement('div');b.className='meta';b.textContent='问题 12 · 韩秀英';a.appendChild(b);
+const c=document.createElement('div');c.className='question-text';c.textContent='如果再来一次，你会和我们一起下车吗？';a.appendChild(c);
+const d=document.createElement('div');d.className='options';
+const e=document.createElement('button');e.className='option-btn disabled-option';e.textContent='B.不会';d.appendChild(e);a.appendChild(d);
+const f=document.createElement('div');f.className='final-note';f.textContent='你选了B。';a.appendChild(f);
+appContainer.appendChild(a);setTimeout(()=>{goToNextQuestionFrom12()},2600)
+}
+function goToNextQuestionFrom12(){q12GhostTriggered=!0;gameCompleted=!1;currentIndex=12;renderQuestion(currentIndex)}
+function handleQuestion13(e){
+document.querySelectorAll('.option-btn').forEach(b=>{b.disabled=!0;b.style.pointerEvents='none'});
+const t=document.querySelectorAll('.option-btn');if(t.length>2){t[2].style.borderColor='#6a6a6a';t[2].style.color='#d0d0d0';t[2].textContent='C.好  ○'}
+const c=document.querySelector('.question-panel');if(c){const n=document.createElement('div');n.className='final-note';n.textContent='金独子看着这三个选项。停了很久。然后他拿起笔，在C的位置画了一个圈。';c.appendChild(n)}
+setTimeout(()=>{renderEnding()},3500)
+}
+function renderEnding(){
+clearContent();
+const a=document.createElement('div');a.className='question-panel';a.style.alignItems='center';a.style.textAlign='center';a.style.marginTop='3rem';
+const b=document.createElement('div');b.className='question-text';b.style.color='#8a8a8a';b.textContent='问卷结束。';a.appendChild(b);
+const c=document.createElement('div');c.style.color='#5a5a5a';c.style.fontSize='0.9rem';c.style.marginTop='1rem';c.textContent='“这份问卷由金独子集团的全体成员共同发起。”';a.appendChild(c);
+appContainer.appendChild(a)
+}
+renderStartScreen()
+})();</script></body></html>
